@@ -1,0 +1,32 @@
+import Link from 'next/link'
+
+export default function Header({currentUser}) {
+
+    const links = [
+        !currentUser && {
+            label: 'Sign Up', href: '/auth/signup'
+        },
+        !currentUser && {
+            label: 'Sign In', href: '/auth/signin'
+        },
+        currentUser && {
+            label: 'Sign Out', href: '/auth/signout'
+        }
+    ].filter(linkConfig => linkConfig).map(({label, href}) => <li className='nav-item' key={href}>
+        <Link href={href}>
+        {label}</Link>
+    </li>)
+
+    return <nav className="navbar navbar-light bg-light">
+        <Link href='/' className='navbar-brand'>
+            GitTix
+        </Link>
+        <div className='d-flex justify-content-end'>
+            <ul className='nav d-flex align-items-center gap-2'>
+               {
+                links
+               }
+            </ul>
+        </div>
+    </nav>
+}
