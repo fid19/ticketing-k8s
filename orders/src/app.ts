@@ -3,10 +3,11 @@ import express, { json } from 'express'
 import { NotFoundError, currentUser, errorHandler } from '@groqorg/common'
 import 'express-async-errors'
 import cookieSession from 'cookie-session'
-import { createTicketRouter } from './routes/new'
-import { showTicketRouter } from './routes/show'
-import { IndexTicketRouter } from './routes'
-import { updateTicketRouter } from './routes/update'
+import { deleteOrderRouter } from './routes/delete'
+import { indexOrderRouter } from './routes'
+import { newOrderRouter } from './routes/new'
+import { showOrderRouter } from './routes/show'
+
 
 const app = express()
 
@@ -20,10 +21,10 @@ app.use(cookieSession({
 }))
 
 app.use(currentUser)
-app.use(createTicketRouter)
-app.use(showTicketRouter)
-app.use(IndexTicketRouter)
-app.use(updateTicketRouter)
+app.use(showOrderRouter)
+app.use(newOrderRouter)
+app.use(indexOrderRouter)
+app.use(deleteOrderRouter)
 
 app.all('*', async (req, res, next) => {
     console.log(req.path)
